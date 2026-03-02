@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portland Tokens Demo</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ird6yem.css" />
+    <link rel="stylesheet" href="./tokens.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+      }
+
+      .page {
+        max-width: var(--layout-max-width);
+        margin: 0 auto;
+        padding: 40px 24px 72px;
+      }
+
+      .hero {
+        border: var(--border-default);
+        border-radius: var(--radius-panel-cut) 0 var(--radius-card) var(--radius-card);
+        background: linear-gradient(140deg, var(--color-bg-alt), var(--color-bg));
+        padding: 36px;
+      }
+
+      h1,
+      h2 {
+        margin: 0 0 16px;
+        font-family: var(--title-font-family);
+        font-weight: var(--title-font-weight);
+        letter-spacing: var(--title-letter-spacing);
+      }
+
+      h1 {
+        font-size: var(--font-size-h2);
+        line-height: var(--line-height-h2);
+      }
+
+      h2 {
+        margin-top: var(--section-space-mobile);
+        font-size: var(--font-size-h3);
+        line-height: var(--line-height-h3);
+      }
+
+      .heading-stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .heading-stack p {
+        margin: 0;
+      }
+
+      .caption {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-size: var(--font-size-ui);
+        line-height: var(--line-height-ui);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        border: var(--border-default);
+        border-radius: var(--radius-card);
+        background: var(--color-surface);
+        padding: 18px;
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .swatch {
+        border-radius: 12px;
+        border: var(--border-default);
+        overflow: hidden;
+      }
+
+      .chip {
+        height: 60px;
+      }
+
+      .label {
+        padding: 8px;
+        font-size: var(--font-size-micro);
+        line-height: var(--line-height-micro);
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        min-height: var(--button-min-height);
+        padding: 0 var(--button-padding-x);
+        border-radius: var(--button-radius-pill);
+        font-size: var(--button-font-size);
+        font-weight: var(--button-font-weight);
+        letter-spacing: var(--button-letter-spacing);
+        font-family: var(--font-sans);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--button-gap);
+        cursor: pointer;
+        transition:
+          transform var(--duration-micro-max) var(--ease-standard),
+          box-shadow var(--duration-micro-max) var(--ease-standard);
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--color-cloud);
+        outline-offset: 2px;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        color: var(--color-text);
+        border: 1px solid var(--color-accent);
+        background: var(--color-accent);
+        box-shadow: 0 10px 24px rgba(0, 32, 91, 0.24);
+      }
+
+      .btn-secondary {
+        color: var(--color-text);
+        border: 1px solid var(--color-text);
+        background: transparent;
+      }
+
+      .btn-arrow {
+        font-size: 1.35em;
+        line-height: 1;
+        transform: translateY(-1px);
+      }
+
+      .token-list {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      .token-list li {
+        margin-bottom: 6px;
+        font-size: var(--font-size-ui);
+        line-height: var(--line-height-ui);
+      }
+
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .swatches {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        h1 {
+          font-size: 36px;
+          line-height: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <h1>Portland Token Preview</h1>
+        <p class="caption">
+          Visual smoke test for typography, colors, spacing, and CTA behavior.
+        </p>
+      </section>
+
+      <h2>Typography</h2>
+      <section class="grid">
+        <article class="card">
+          <p class="caption">Heading hierarchy (General Sans)</p>
+          <div class="heading-stack" style="margin-top: 10px;">
+            <p style="font-family: var(--title-font-family); font-weight: var(--title-font-weight); letter-spacing: var(--title-letter-spacing); font-size: var(--font-size-h1); line-height: var(--line-height-h1);">H1 Influence at scale</p>
+            <p style="font-family: var(--title-font-family); font-weight: var(--title-font-weight); letter-spacing: var(--title-letter-spacing); font-size: var(--font-size-h2); line-height: var(--line-height-h2);">H2 Trust and consumption</p>
+            <p style="font-family: var(--title-font-family); font-weight: var(--font-weight-semibold); letter-spacing: var(--title-letter-spacing); font-size: var(--font-size-h3); line-height: var(--line-height-h3);">H3 Decision maker behavior</p>
+            <p style="font-family: var(--title-font-family); font-weight: var(--font-weight-semibold); font-size: var(--font-size-h4); line-height: var(--line-height-h4);">H4 Channel performance</p>
+            <p style="font-family: var(--title-font-family); font-weight: var(--font-weight-medium); font-size: var(--font-size-h5); line-height: var(--line-height-h5);">H5 Supporting context</p>
+          </div>
+        </article>
+        <article class="card">
+          <p class="caption">Body + emphasis style</p>
+          <p style="font-size: var(--font-size-body); line-height: var(--line-height-body); margin: 10px 0 8px;">
+            Decision makers are more deliberate in where and how they consume
+            <span style="font-family: var(--emphasis-font-family); font-style: var(--emphasis-font-style);">information.</span>
+          </p>
+          <p style="font-size: var(--font-size-ui); line-height: var(--line-height-ui); margin: 0; color: var(--color-text-muted);">
+            UI label sample: Trust matrix challenge
+          </p>
+        </article>
+      </section>
+
+      <h2>Color Swatches</h2>
+      <section class="swatches">
+        <div class="swatch"><div class="chip" style="background:#00205B;"></div><div class="label">Portland Blue #00205B</div></div>
+        <div class="swatch"><div class="chip" style="background:#0045C4;"></div><div class="label">Catalyst Blue #0045C4</div></div>
+        <div class="swatch"><div class="chip" style="background:#003493;"></div><div class="label">Clarity Blue #003493</div></div>
+        <div class="swatch"><div class="chip" style="background:#DEE9FE;"></div><div class="label" style="color:#00163f;">Balance Blue #DEE9FE</div></div>
+        <div class="swatch"><div class="chip" style="background:#F0F0F0;"></div><div class="label" style="color:#00163f;">Cloud #F0F0F0</div></div>
+      </section>
+
+      <h2>CTA Buttons</h2>
+      <section class="card">
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button">
+            <span>Download report</span>
+            <span class="btn-arrow" aria-hidden="true">›</span>
+          </button>
+          <button class="btn btn-secondary" type="button">
+            <span>Contact</span>
+            <span class="btn-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </section>
+
+      <h2>Key Tokens</h2>
+      <section class="grid">
+        <article class="card">
+          <p class="caption">Layout</p>
+          <ul class="token-list">
+            <li><code>--layout-max-width: 1440px</code></li>
+            <li><code>--grid-gutter: 24px</code></li>
+            <li><code>--section-space-desktop: 96px</code></li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="caption">Motion</p>
+          <ul class="token-list">
+            <li><code>--ease-standard: cubic-bezier(0.22, 1, 0.36, 1)</code></li>
+            <li><code>--duration-micro-max: 180ms</code></li>
+            <li><code>--duration-chapter-max: 600ms</code></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

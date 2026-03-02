@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "name": "Portland Brand Tokens",
+    "version": "1.0.0",
+    "source": "src/brand-guidelines-pack.md"
+  },
+  "fonts": {
+    "families": {
+      "sans": "\"General Sans\", \"Avenir Next\", \"Segoe UI\", sans-serif",
+      "emphasis": "\"farnham-display\", \"Times New Roman\", serif"
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 600
+    },
+    "styles": {
+      "title": {
+        "fontFamily": "{fonts.families.sans}",
+        "fontWeight": "{fonts.weights.bold}",
+        "letterSpacing": "-0.01em"
+      },
+      "emphasis": {
+        "fontFamily": "{fonts.families.emphasis}",
+        "fontStyle": "italic"
+      }
+    },
+    "scale": {
+      "h1": {
+        "fontSize": "64px",
+        "lineHeight": "64px"
+      },
+      "h2": {
+        "fontSize": "48px",
+        "lineHeight": "52px"
+      },
+      "h3": {
+        "fontSize": "36px",
+        "lineHeight": "42px"
+      },
+      "h4": {
+        "fontSize": "28px",
+        "lineHeight": "34px"
+      },
+      "h5": {
+        "fontSize": "22px",
+        "lineHeight": "30px"
+      },
+      "body": {
+        "fontSize": "18px",
+        "lineHeight": "28px"
+      },
+      "ui": {
+        "fontSize": "14px",
+        "lineHeight": "18px"
+      },
+      "micro": {
+        "fontSize": "12px",
+        "lineHeight": "14px"
+      }
+    }
+  },
+  "colors": {
+    "brand": {
+      "portlandBlue": "#00205B",
+      "catalystBlue": "#0045C4",
+      "clarityBlue": "#003493",
+      "balanceBlue": "#DEE9FE",
+      "cloud": "#F0F0F0",
+      "mist": "#D0D0E0"
+    },
+    "semantic": {
+      "bg": "#00205B",
+      "bgAlt": "#003493",
+      "surface": "#002A79",
+      "accent": "#0045C4",
+      "accentSoft": "#DEE9FE",
+      "text": "#F0F0F0",
+      "textMuted": "#DEE9FE",
+      "line": "#2F57AE",
+      "success": "#6FCF97",
+      "warning": "#F2C94C"
+    }
+  },
+  "layout": {
+    "maxWidth": "1440px",
+    "grid": {
+      "columnsDesktop": 12,
+      "columnsTablet": 8,
+      "columnsMobile": 4,
+      "gutter": "24px"
+    },
+    "sectionSpacing": {
+      "desktop": "96px",
+      "tablet": "64px",
+      "mobile": "40px"
+    }
+  },
+  "shape": {
+    "radiusCard": "20px",
+    "radiusPanelCut": "88px",
+    "borderDefault": "1px solid #2F57AE"
+  },
+  "motion": {
+    "easing": {
+      "standard": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "duration": {
+      "micro": {
+        "min": "120ms",
+        "max": "180ms"
+      },
+      "panel": {
+        "min": "240ms",
+        "max": "320ms"
+      },
+      "chapter": {
+        "min": "400ms",
+        "max": "600ms"
+      }
+    }
+  },
+  "components": {
+    "button": {
+      "fontSize": "16px",
+      "fontWeight": 500,
+      "letterSpacing": "0.01em",
+      "minHeight": "48px",
+      "paddingX": "32px",
+      "gap": "12px",
+      "radiusPill": "9999px"
+    }
+  }
+}
