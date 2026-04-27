@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>60-Second Trust Matrix Challenge</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ird6yem.css" />
+    <link rel="stylesheet" href="./assets/tokens.css" />
+    <link rel="stylesheet" href="./assets/trust-matrix-challenge.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Decision Makers and the News</p>
+        <h1>60-Second Trust Matrix Challenge</h1>
+        <p class="intro">
+          Drag each outlet into the matrix before the timer ends. Then compare your
+          placements with report-based outcomes.
+        </p>
+      </header>
+
+      <section class="status-panel">
+        <div class="timer-card">
+          <p class="label">Time left</p>
+          <p id="time-left" class="time-left" aria-live="polite">60s</p>
+          <div class="time-track" aria-hidden="true">
+            <div id="time-fill" class="time-fill"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="submit-btn" class="btn btn-primary" type="button">
+            <span>Submit challenge</span><span class="btn-arrow" aria-hidden="true">&gt;</span>
+          </button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">
+            <span>Try again</span><span class="btn-arrow" aria-hidden="true">&gt;</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="playground">
+        <aside class="bank-card">
+          <h2>Outlet bank</h2>
+          <p class="bank-help">
+            Drag chips into the matrix, or click a chip then click a quadrant.
+          </p>
+          <div
+            id="chip-bank"
+            class="chip-bank dropzone"
+            data-zone="bank"
+            aria-label="Outlet bank"
+          ></div>
+        </aside>
+
+        <section class="matrix-wrap">
+          <div class="axis-label axis-y">Trust</div>
+          <div class="axis-label axis-x">Consumption</div>
+          <div class="matrix-grid" aria-label="Trust matrix board">
+            <section class="matrix-zone dropzone" data-zone="high-trust-low-consumption">
+              <h3>High trust / low consumption</h3>
+              <div class="chip-stack"></div>
+            </section>
+            <section class="matrix-zone dropzone" data-zone="high-trust-high-consumption">
+              <h3>High trust / high consumption</h3>
+              <div class="chip-stack"></div>
+            </section>
+            <section class="matrix-zone dropzone" data-zone="low-trust-low-consumption">
+              <h3>Low trust / low consumption</h3>
+              <div class="chip-stack"></div>
+            </section>
+            <section class="matrix-zone dropzone" data-zone="low-trust-high-consumption">
+              <h3>Low trust / high consumption</h3>
+              <div class="chip-stack"></div>
+            </section>
+          </div>
+        </section>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <h2>Your score</h2>
+        <p id="score-line" class="score-line"></p>
+        <p id="summary-line" class="summary-line"></p>
+      </section>
+
+      <section id="answer-key" class="answer-key hidden">
+        <h2>Report-based matrix</h2>
+        <div id="answer-grid" class="answer-grid"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/trust-matrix-challenge.js"></script>
+  </body>
+</html>
+
