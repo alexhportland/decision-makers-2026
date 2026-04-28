@@ -98,8 +98,8 @@
     }
   },
   "shape": {
-    "radiusCard": "20px",
-    "radiusPanelCut": "88px",
+    "radiusCard": "3px",
+    "radiusPanelCut": "3px",
     "borderDefault": "1px solid #2F57AE"
   },
   "motion": {
@@ -129,7 +129,7 @@
       "minHeight": "48px",
       "paddingX": "32px",
       "gap": "12px",
-      "radiusPill": "9999px"
+      "radiusPill": "3px"
     }
   }
 }

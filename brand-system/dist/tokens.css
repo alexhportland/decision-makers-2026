@@ -65,8 +65,8 @@
   --section-space-mobile: 40px;
 
   /* Shape */
-  --radius-card: 20px;
-  --radius-panel-cut: 88px;
+  --radius-card: 3px;
+  --radius-panel-cut: 3px;
   --border-default: 1px solid #2F57AE;
 
   /* Motion */
@@ -85,5 +85,5 @@
   --button-min-height: 48px;
   --button-padding-x: 32px;
   --button-gap: 12px;
-  --button-radius-pill: 9999px;
+  --button-radius-pill: 3px;
 }

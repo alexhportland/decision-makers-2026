@@ -1,351 +1,328 @@
-const OUTLETS = [
-  { id: "bbc", label: "BBC", expectedZone: "high-trust-high-consumption" },
-  { id: "sky-news", label: "Sky News", expectedZone: "high-trust-high-consumption" },
-  { id: "guardian", label: "The Guardian", expectedZone: "high-trust-high-consumption" },
-  { id: "economist", label: "The Economist", expectedZone: "high-trust-high-consumption" },
-  { id: "instagram", label: "Instagram", expectedZone: "high-trust-high-consumption" },
-  { id: "x", label: "X", expectedZone: "high-trust-high-consumption" },
-  { id: "youtube", label: "YouTube", expectedZone: "low-trust-high-consumption" },
-  { id: "facebook", label: "Facebook", expectedZone: "low-trust-high-consumption" },
-  { id: "whatsapp", label: "WhatsApp", expectedZone: "low-trust-high-consumption" },
-  { id: "newsletters", label: "Newsletters", expectedZone: "high-trust-high-consumption" },
-  { id: "podcasts", label: "Podcasts", expectedZone: "low-trust-low-consumption" },
-  { id: "ai-tools", label: "AI tools", expectedZone: "low-trust-low-consumption" }
+const MEDIA_POINTS = [
+  {
+    id: "bbc",
+    label: "BBC",
+    type: "Broadcast",
+    consumption: 79,
+    trust: 56,
+    note: "The highest reach broadcast source and the most trusted overall news brand in the report."
+  },
+  {
+    id: "sky-news",
+    label: "Sky News",
+    type: "Broadcast",
+    consumption: 65,
+    trust: 48,
+    note: "A high-reach broadcast source with strong day-to-day visibility among decision makers."
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    type: "Video",
+    consumption: 59,
+    trust: 34,
+    note: "A major news platform alongside broadcasters, but trust trails its level of use."
+  },
+  {
+    id: "guardian",
+    label: "The Guardian",
+    type: "Newspapers",
+    consumption: 50,
+    trust: 69,
+    note: "Combines the highest newspaper reach with the highest trust among its readers."
+  },
+  {
+    id: "times",
+    label: "The Times",
+    type: "Newspapers",
+    consumption: 46,
+    trust: 55,
+    note: "A leading print-rooted title in a category that remains influential."
+  },
+  {
+    id: "sun",
+    label: "The Sun",
+    type: "Newspapers",
+    consumption: 45,
+    trust: 32,
+    note: "High readership, but comparatively lower trust in this decision-maker context."
+  },
+  {
+    id: "ft",
+    label: "Financial Times",
+    type: "Newspapers",
+    consumption: 40,
+    trust: 57,
+    note: "Specialist business relevance keeps trust ahead of its broader reach."
+  },
+  {
+    id: "economist",
+    label: "The Economist",
+    type: "Magazines",
+    consumption: 58,
+    trust: 43,
+    note: "Dominates magazine readership and trust within the magazine category."
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    type: "Social",
+    consumption: 76,
+    trust: 36,
+    note: "One of the most-used digital platforms, with trust well below reach."
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    type: "Social",
+    consumption: 72,
+    trust: 50,
+    nudgeY: -14,
+    note: "High use and one of the more trusted social sources overall."
+  },
+  {
+    id: "x",
+    label: "X",
+    type: "Social",
+    consumption: 72,
+    trust: 50,
+    nudgeY: 14,
+    note: "High use and one of the more trusted social sources overall."
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    type: "Social",
+    consumption: 66,
+    trust: 35,
+    note: "Important for distribution and discussion, but trust is lower than usage."
+  },
+  {
+    id: "radio",
+    label: "Radio",
+    type: "Audio",
+    consumption: 52,
+    trust: 44,
+    note: "Over half listen for news, led by speech and public-service stations."
+  },
+  {
+    id: "podcasts",
+    label: "Podcasts",
+    type: "Audio",
+    consumption: 42,
+    trust: 39,
+    note: "Relevant but not yet central, with trust lower than most traditional media."
+  },
+  {
+    id: "newsletters",
+    label: "Newsletters",
+    type: "Email",
+    consumption: 80,
+    trust: 52,
+    note: "Very high subscription levels make newsletters a key decision-maker format."
+  },
+  {
+    id: "ai-tools",
+    label: "AI tools",
+    type: "AI",
+    consumption: 81,
+    trust: 30,
+    note: "Widely used to explore stories, but not usually the first trusted source."
+  },
+  {
+    id: "online-platforms",
+    label: "Online platforms",
+    type: "Digital",
+    consumption: 53,
+    trust: 53,
+    note: "Emerging platforms and blogs are used for political, economic, and technology analysis."
+  }
 ];
 
-const ZONES = {
-  "high-trust-high-consumption": {
-    trust: "high",
-    consumption: "high",
-    label: "High trust / high consumption"
-  },
-  "high-trust-low-consumption": {
-    trust: "high",
-    consumption: "low",
-    label: "High trust / low consumption"
-  },
-  "low-trust-high-consumption": {
-    trust: "low",
-    consumption: "high",
-    label: "Low trust / high consumption"
-  },
-  "low-trust-low-consumption": {
-    trust: "low",
-    consumption: "low",
-    label: "Low trust / low consumption"
-  }
+const TYPE_COLORS = {
+  Broadcast: "#6fcf97",
+  Video: "#f2c94c",
+  Newspapers: "#dee9fe",
+  Magazines: "#9fb8ff",
+  Social: "#ff8f70",
+  Audio: "#c49bff",
+  Email: "#7bdff2",
+  AI: "#f299a2",
+  Digital: "#b8e986"
 };
 
-const GAME_DURATION = 60;
+const matrixPlot = document.querySelector("#matrix-plot");
+const filtersEl = document.querySelector("#media-filters");
+const detailsEl = document.querySelector("#point-details");
+const visibleCountEl = document.querySelector("#visible-count");
+const resetFiltersBtn = document.querySelector("#reset-filters");
+const tooltipEl = document.querySelector("#matrix-tooltip");
 
-const chipBank = document.querySelector("#chip-bank");
-const timeLeftEl = document.querySelector("#time-left");
-const timeFillEl = document.querySelector("#time-fill");
-const submitBtn = document.querySelector("#submit-btn");
-const resetBtn = document.querySelector("#reset-btn");
-const resultsEl = document.querySelector("#results");
-const scoreLineEl = document.querySelector("#score-line");
-const summaryLineEl = document.querySelector("#summary-line");
-const answerKeyEl = document.querySelector("#answer-key");
-const answerGridEl = document.querySelector("#answer-grid");
-const dropzones = Array.from(document.querySelectorAll(".dropzone"));
+const activeTypes = new Set(MEDIA_POINTS.map((point) => point.type));
+const allTypes = Array.from(activeTypes).sort();
+let activePointId = "bbc";
 
-let timerId = null;
-let timeLeft = GAME_DURATION;
-let isSubmitted = false;
-let draggedChipId = null;
-let selectedChipId = null;
-
-const chipsById = new Map();
-
-function buildChip(outlet) {
-  const chip = document.createElement("button");
-  chip.type = "button";
-  chip.className = "chip";
-  chip.textContent = outlet.label;
-  chip.draggable = true;
-  chip.dataset.id = outlet.id;
-  chip.setAttribute("aria-label", outlet.label);
-
-  chip.addEventListener("dragstart", onChipDragStart);
-  chip.addEventListener("dragend", onChipDragEnd);
-  chip.addEventListener("click", onChipClick);
-
-  return chip;
+function toPercent(value) {
+  return Math.max(0, Math.min(100, value));
 }
 
-function renderChips() {
-  chipBank.innerHTML = "";
-  chipsById.clear();
-  OUTLETS.forEach((outlet) => {
-    const chip = buildChip(outlet);
-    chipsById.set(outlet.id, chip);
-    chipBank.appendChild(chip);
-  });
-}
+function renderFilters() {
+  filtersEl.querySelectorAll(".filter-toggle").forEach((toggle) => toggle.remove());
 
-function setupDropzones() {
-  dropzones.forEach((zone) => {
-    zone.addEventListener("dragover", onZoneDragOver);
-    zone.addEventListener("dragleave", onZoneDragLeave);
-    zone.addEventListener("drop", onZoneDrop);
-    zone.addEventListener("click", onZoneClick);
-  });
-}
+  allTypes.forEach((type) => {
+    const label = document.createElement("label");
+    label.className = "filter-toggle";
 
-function onChipDragStart(event) {
-  if (isSubmitted) {
-    event.preventDefault();
-    return;
-  }
-  const chip = event.currentTarget;
-  draggedChipId = chip.dataset.id;
-  chip.classList.add("dragging");
-  event.dataTransfer?.setData("text/plain", draggedChipId);
-  event.dataTransfer.effectAllowed = "move";
-}
-
-function onChipDragEnd(event) {
-  event.currentTarget.classList.remove("dragging");
-  draggedChipId = null;
-  clearZoneOverState();
-}
-
-function onChipClick(event) {
-  event.stopPropagation();
-  if (isSubmitted) return;
-  const chip = event.currentTarget;
-  const chipId = chip.dataset.id;
-  const isAlreadySelected = selectedChipId === chipId;
-  clearChipSelection();
-  if (!isAlreadySelected) {
-    selectedChipId = chipId;
-    chip.classList.add("selected");
-  }
-}
-
-function onZoneDragOver(event) {
-  if (isSubmitted) return;
-  event.preventDefault();
-  event.currentTarget.classList.add("over");
-}
-
-function onZoneDragLeave(event) {
-  event.currentTarget.classList.remove("over");
-}
-
-function onZoneDrop(event) {
-  if (isSubmitted) return;
-  event.preventDefault();
-  const zone = event.currentTarget;
-  zone.classList.remove("over");
-  const fromTransfer = event.dataTransfer?.getData("text/plain");
-  const chipId = fromTransfer || draggedChipId;
-  if (!chipId) return;
-  moveChipToZone(chipId, zone);
-}
-
-function onZoneClick(event) {
-  if (isSubmitted || !selectedChipId) return;
-  const zone = event.currentTarget;
-  if (event.target.classList.contains("chip")) return;
-  moveChipToZone(selectedChipId, zone);
-}
-
-function getZoneStack(zoneElement) {
-  if (zoneElement.dataset.zone === "bank") return zoneElement;
-  return zoneElement.querySelector(".chip-stack");
-}
-
-function moveChipToZone(chipId, zoneElement) {
-  const chip = chipsById.get(chipId);
-  if (!chip || !zoneElement) return;
-  const stack = getZoneStack(zoneElement);
-  stack.appendChild(chip);
-  clearChipSelection();
-  clearChipResultState(chip);
-}
-
-function clearChipSelection() {
-  selectedChipId = null;
-  document.querySelectorAll(".chip.selected").forEach((chip) => {
-    chip.classList.remove("selected");
-  });
-}
-
-function clearZoneOverState() {
-  dropzones.forEach((zone) => zone.classList.remove("over"));
-}
-
-function clearChipResultState(chip) {
-  chip.classList.remove("correct", "partial", "wrong");
-  const resultTag = chip.querySelector(".chip-result");
-  if (resultTag) resultTag.remove();
-  chip.removeAttribute("title");
-}
-
-function startTimer() {
-  stopTimer();
-  timerId = window.setInterval(() => {
-    timeLeft -= 1;
-    updateTimerUi();
-    if (timeLeft <= 0) {
-      submitGame(true);
-    }
-  }, 1000);
-}
-
-function stopTimer() {
-  if (timerId) {
-    clearInterval(timerId);
-    timerId = null;
-  }
-}
-
-function updateTimerUi() {
-  const safeTime = Math.max(0, timeLeft);
-  timeLeftEl.textContent = `${safeTime}s`;
-  const width = Math.max(0, (safeTime / GAME_DURATION) * 100);
-  timeFillEl.style.width = `${width}%`;
-}
-
-function scorePlacement(actualZone, expectedZone) {
-  if (!actualZone || actualZone === "bank") return 0;
-  if (actualZone === expectedZone) return 100;
-  const actualAxes = ZONES[actualZone];
-  const expectedAxes = ZONES[expectedZone];
-  if (!actualAxes || !expectedAxes) return 0;
-  if (
-    actualAxes.trust === expectedAxes.trust ||
-    actualAxes.consumption === expectedAxes.consumption
-  ) {
-    return 50;
-  }
-  return 0;
-}
-
-function getCurrentZoneForChip(chip) {
-  const zone = chip.closest(".dropzone");
-  return zone ? zone.dataset.zone : "bank";
-}
-
-function createChipResultBadge(score) {
-  const badge = document.createElement("span");
-  badge.className = "chip-result";
-  if (score === 100) badge.textContent = "OK";
-  else if (score === 50) badge.textContent = "~";
-  else badge.textContent = "X";
-  return badge;
-}
-
-function submitGame(fromTimer = false) {
-  if (isSubmitted) return;
-  isSubmitted = true;
-  stopTimer();
-  clearChipSelection();
-  clearZoneOverState();
-  submitBtn.disabled = true;
-
-  let totalScore = 0;
-  let exactCount = 0;
-  let partialCount = 0;
-  let unplacedCount = 0;
-
-  OUTLETS.forEach((outlet) => {
-    const chip = chipsById.get(outlet.id);
-    if (!chip) return;
-    chip.draggable = false;
-    clearChipResultState(chip);
-
-    const currentZone = getCurrentZoneForChip(chip);
-    const score = scorePlacement(currentZone, outlet.expectedZone);
-    totalScore += score;
-
-    if (score === 100) exactCount += 1;
-    else if (score === 50) partialCount += 1;
-    if (currentZone === "bank") unplacedCount += 1;
-
-    chip.classList.add(score === 100 ? "correct" : score === 50 ? "partial" : "wrong");
-    chip.appendChild(createChipResultBadge(score));
-
-    if (score !== 100) {
-      chip.title = `Expected: ${ZONES[outlet.expectedZone].label}`;
-    }
-  });
-
-  const maxScore = OUTLETS.length * 100;
-  const scorePercent = Math.round((totalScore / maxScore) * 100);
-  scoreLineEl.textContent = `${scorePercent}% overall (${exactCount}/${OUTLETS.length} exact)`;
-
-  const timerNote = fromTimer ? " Time expired before submission." : "";
-  summaryLineEl.textContent =
-    `Partial matches: ${partialCount}. Unplaced outlets: ${unplacedCount}.${timerNote}`;
-
-  resultsEl.classList.remove("hidden");
-  answerKeyEl.classList.remove("hidden");
-}
-
-function buildAnswerKey() {
-  answerGridEl.innerHTML = "";
-  const groupByZone = {};
-  Object.keys(ZONES).forEach((zoneKey) => {
-    groupByZone[zoneKey] = [];
-  });
-  OUTLETS.forEach((outlet) => {
-    groupByZone[outlet.expectedZone].push(outlet.label);
-  });
-
-  Object.entries(ZONES).forEach(([zoneKey, zoneMeta]) => {
-    const card = document.createElement("article");
-    card.className = "answer-card";
-    const title = document.createElement("h3");
-    title.textContent = zoneMeta.label;
-    const list = document.createElement("ul");
-
-    groupByZone[zoneKey].forEach((label) => {
-      const item = document.createElement("li");
-      item.textContent = label;
-      list.appendChild(item);
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = type;
+    checkbox.checked = activeTypes.has(type);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) activeTypes.add(type);
+      else activeTypes.delete(type);
+      updateMatrix();
     });
 
-    card.appendChild(title);
-    card.appendChild(list);
-    answerGridEl.appendChild(card);
+    const swatch = document.createElement("span");
+    swatch.className = "filter-swatch";
+    swatch.style.backgroundColor = TYPE_COLORS[type];
+
+    const text = document.createElement("span");
+    text.textContent = type;
+
+    label.append(checkbox, swatch, text);
+    filtersEl.appendChild(label);
   });
 }
 
-function resetGame() {
-  isSubmitted = false;
-  draggedChipId = null;
-  clearChipSelection();
-  submitBtn.disabled = false;
+function buildPoint(point) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "matrix-dot";
+  button.dataset.id = point.id;
+  button.dataset.type = point.type;
+  button.style.left = `${toPercent(point.consumption)}%`;
+  button.style.bottom = `${toPercent(point.trust)}%`;
+  button.style.setProperty("--dot-color", TYPE_COLORS[point.type]);
+  button.style.setProperty("--dot-nudge-x", `${point.nudgeX || 0}px`);
+  button.style.setProperty("--dot-nudge-y", `${point.nudgeY || 0}px`);
+  button.setAttribute(
+    "aria-label",
+    `${point.label}: ${point.consumption}% consumption, ${point.trust}% trust`
+  );
 
-  OUTLETS.forEach((outlet) => {
-    const chip = chipsById.get(outlet.id);
-    if (!chip) return;
-    clearChipResultState(chip);
-    chip.draggable = true;
-    chipBank.appendChild(chip);
+  const marker = document.createElement("span");
+  marker.className = "dot-marker";
+  marker.setAttribute("aria-hidden", "true");
+
+  const label = document.createElement("span");
+  label.className = "dot-label";
+  label.textContent = point.label;
+
+  button.append(marker, label);
+  button.addEventListener("mouseenter", () => showTooltip(point, button));
+  button.addEventListener("mouseleave", hideTooltip);
+  button.addEventListener("focus", () => {
+    setActivePoint(point.id);
+    showTooltip(point, button);
+  });
+  button.addEventListener("blur", hideTooltip);
+  button.addEventListener("click", () => setActivePoint(point.id));
+
+  return button;
+}
+
+function renderMatrix() {
+  matrixPlot.querySelectorAll(".matrix-dot").forEach((dot) => dot.remove());
+  MEDIA_POINTS.forEach((point) => {
+    matrixPlot.appendChild(buildPoint(point));
+  });
+}
+
+function updateMatrix() {
+  let visibleCount = 0;
+
+  MEDIA_POINTS.forEach((point) => {
+    const dot = matrixPlot.querySelector(`[data-id="${point.id}"]`);
+    if (!dot) return;
+    const isVisible = activeTypes.has(point.type);
+    dot.hidden = !isVisible;
+    if (isVisible) visibleCount += 1;
   });
 
-  resultsEl.classList.add("hidden");
-  answerKeyEl.classList.add("hidden");
+  const activePoint = MEDIA_POINTS.find((point) => point.id === activePointId);
+  if (!activePoint || !activeTypes.has(activePoint.type)) {
+    const firstVisible = MEDIA_POINTS.find((point) => activeTypes.has(point.type));
+    activePointId = firstVisible?.id || null;
+  }
 
-  timeLeft = GAME_DURATION;
-  updateTimerUi();
-  startTimer();
+  visibleCountEl.textContent = `${visibleCount} of ${MEDIA_POINTS.length} sources shown`;
+  setActivePoint(activePointId);
+}
+
+function setActivePoint(pointId) {
+  activePointId = pointId;
+  matrixPlot.querySelectorAll(".matrix-dot").forEach((dot) => {
+    dot.classList.toggle("active", dot.dataset.id === pointId);
+  });
+
+  const point = MEDIA_POINTS.find((item) => item.id === pointId);
+  if (!point) {
+    detailsEl.innerHTML = "<p>Select at least one media type to see source details.</p>";
+    return;
+  }
+
+  detailsEl.innerHTML = `
+    <p class="detail-type">${point.type}</p>
+    <h2>${point.label}</h2>
+    <dl>
+      <div>
+        <dt>Consumption</dt>
+        <dd>${point.consumption}%</dd>
+      </div>
+      <div>
+        <dt>Trust</dt>
+        <dd>${point.trust}%</dd>
+      </div>
+    </dl>
+    <p>${point.note}</p>
+  `;
+}
+
+function showTooltip(point, dot) {
+  const plotRect = matrixPlot.getBoundingClientRect();
+  const dotRect = dot.getBoundingClientRect();
+  const tooltipX = dotRect.left - plotRect.left + dotRect.width / 2;
+  const tooltipY = dotRect.top - plotRect.top;
+
+  tooltipEl.innerHTML = `
+    <strong>${point.label}</strong>
+    <span>${point.type}</span>
+    <span>${point.consumption}% consumption / ${point.trust}% trust</span>
+  `;
+  tooltipEl.style.left = `${tooltipX}px`;
+  tooltipEl.style.top = `${tooltipY}px`;
+  tooltipEl.hidden = false;
+}
+
+function hideTooltip() {
+  tooltipEl.hidden = true;
+}
+
+function resetFilters() {
+  activeTypes.clear();
+  allTypes.forEach((type) => activeTypes.add(type));
+  filtersEl.querySelectorAll("input").forEach((input) => {
+    input.checked = true;
+  });
+  updateMatrix();
 }
 
 function init() {
-  renderChips();
-  setupDropzones();
-  buildAnswerKey();
-  updateTimerUi();
-  startTimer();
-
-  submitBtn.addEventListener("click", () => submitGame(false));
-  resetBtn.addEventListener("click", resetGame);
+  renderFilters();
+  renderMatrix();
+  updateMatrix();
+  resetFiltersBtn.addEventListener("click", resetFilters);
 }
 
 init();
-

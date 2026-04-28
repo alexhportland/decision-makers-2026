@@ -79,7 +79,7 @@ Primary palette (updated):
 Template patterns to preserve:
 
 - Large navy fields with high-contrast white text.
-- Rounded-corner "panel cut" motif (large-radius corner carve-in).
+- Sharp-corner panel motif with a maximum `3px` radius.
 - Split layouts: one editorial text block plus one data or image block.
 - Generous left alignment and wide margins.
 - Repeated small brand lockup in corners.
@@ -101,13 +101,13 @@ Template patterns to preserve:
 ### Data Cards
 - Background: `--color-surface`.
 - Border: `1px solid var(--color-line)`.
-- Radius: `20px` (matches rounded motif language).
+- Radius: `3px` maximum.
 - Headline and metrics in sans. Use italic emphasis token only for short highlight text.
 
 ### Buttons and CTA
 - Primary CTA (`Download report`): filled `--color-accent`.
 - Secondary CTA (`Contact`): transparent with `--color-text` border.
-- Use pill shape (fully rounded), sans `16px` with slight letter spacing, and trailing arrow glyph.
+- Use a sharp `3px` radius, sans `16px` with slight letter spacing, and trailing arrow glyph.
 - Min height `48px`; horizontal padding `32px`.
 
 ## 6) Iconography and Imagery
