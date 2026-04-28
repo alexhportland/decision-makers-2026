@@ -140,15 +140,15 @@ const MEDIA_POINTS = [
 ];
 
 const TYPE_COLORS = {
-  Broadcast: "#6fcf97",
-  Video: "#f2c94c",
-  Newspapers: "#dee9fe",
-  Magazines: "#9fb8ff",
-  Social: "#ff8f70",
-  Audio: "#c49bff",
-  Email: "#7bdff2",
-  AI: "#f299a2",
-  Digital: "#b8e986"
+  Broadcast: "#42D9A2",
+  Video: "#E7D85F",
+  Newspapers: "#DFE8FD",
+  Magazines: "#BDECA8",
+  Social: "#7FA8F8",
+  Audio: "#C7A7F4",
+  Email: "#F2B6C6",
+  AI: "#8BB7FF",
+  Digital: "#62D6D0"
 };
 
 const matrixPlot = document.querySelector("#matrix-plot");
@@ -285,6 +285,16 @@ function setActivePoint(pointId) {
         <dd>${point.trust}%</dd>
       </div>
     </dl>
+    <div class="metric-bars" aria-hidden="true">
+      <div class="metric-bar">
+        <span>Trust</span>
+        <div class="bar-track"><div class="bar-fill bar-fill-trust" style="width: ${point.trust}%"></div></div>
+      </div>
+      <div class="metric-bar">
+        <span>Consumption</span>
+        <div class="bar-track"><div class="bar-fill bar-fill-consumption" style="width: ${point.consumption}%"></div></div>
+      </div>
+    </div>
     <p>${point.note}</p>
   `;
 }
