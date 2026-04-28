@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Decision Makers Trust Matrix</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ird6yem.css" />
+    <link rel="stylesheet" href="./assets/tokens.css" />
+    <link rel="stylesheet" href="./assets/trust-matrix-challenge.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Decision Makers and the News</p>
+        <h1>Interactive Trust Matrix</h1>
+        <p class="intro">
+          Explore where media sources sit by consumption and trust. Filter the
+          view by media type, then hover, focus, or tap a dot for more context.
+        </p>
+      </header>
+
+      <section class="tool-layout" aria-label="Interactive media trust matrix">
+        <aside class="controls-panel">
+          <div class="panel-heading">
+            <h2>Media types</h2>
+            <button id="reset-filters" class="text-button" type="button">Show all</button>
+          </div>
+          <fieldset id="media-filters" class="filter-list">
+            <legend class="sr-only">Filter matrix by media type</legend>
+          </fieldset>
+          <p id="visible-count" class="visible-count" aria-live="polite"></p>
+        </aside>
+
+        <section class="matrix-card">
+          <div class="matrix-wrap">
+            <div class="axis-label axis-y">Trust</div>
+            <div class="axis-label axis-x">Consumption</div>
+            <div class="axis-end axis-y-high">Higher trust</div>
+            <div class="axis-end axis-y-low">Lower trust</div>
+            <div class="axis-end axis-x-low">Lower consumption</div>
+            <div class="axis-end axis-x-high">Higher consumption</div>
+            <div id="matrix-plot" class="matrix-plot" aria-label="Scatter plot of media consumption and trust">
+              <div class="quadrant quadrant-high-low">High trust / low consumption</div>
+              <div class="quadrant quadrant-high-high">High trust / high consumption</div>
+              <div class="quadrant quadrant-low-low">Low trust / low consumption</div>
+              <div class="quadrant quadrant-low-high">Low trust / high consumption</div>
+              <div id="matrix-tooltip" class="matrix-tooltip" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <aside id="point-details" class="details-panel" aria-live="polite"></aside>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/trust-matrix-challenge.js"></script>
+  </body>
+</html>

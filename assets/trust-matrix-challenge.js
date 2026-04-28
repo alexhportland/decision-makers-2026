@@ -1,0 +1,338 @@
+const MEDIA_POINTS = [
+  {
+    id: "bbc",
+    label: "BBC",
+    type: "Broadcast",
+    consumption: 79,
+    trust: 56,
+    note: "The highest reach broadcast source and the most trusted overall news brand in the report."
+  },
+  {
+    id: "sky-news",
+    label: "Sky News",
+    type: "Broadcast",
+    consumption: 65,
+    trust: 48,
+    note: "A high-reach broadcast source with strong day-to-day visibility among decision makers."
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    type: "Video",
+    consumption: 59,
+    trust: 34,
+    note: "A major news platform alongside broadcasters, but trust trails its level of use."
+  },
+  {
+    id: "guardian",
+    label: "The Guardian",
+    type: "Newspapers",
+    consumption: 50,
+    trust: 69,
+    note: "Combines the highest newspaper reach with the highest trust among its readers."
+  },
+  {
+    id: "times",
+    label: "The Times",
+    type: "Newspapers",
+    consumption: 46,
+    trust: 55,
+    note: "A leading print-rooted title in a category that remains influential."
+  },
+  {
+    id: "sun",
+    label: "The Sun",
+    type: "Newspapers",
+    consumption: 45,
+    trust: 32,
+    note: "High readership, but comparatively lower trust in this decision-maker context."
+  },
+  {
+    id: "ft",
+    label: "Financial Times",
+    type: "Newspapers",
+    consumption: 40,
+    trust: 57,
+    note: "Specialist business relevance keeps trust ahead of its broader reach."
+  },
+  {
+    id: "economist",
+    label: "The Economist",
+    type: "Magazines",
+    consumption: 58,
+    trust: 43,
+    note: "Dominates magazine readership and trust within the magazine category."
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    type: "Social",
+    consumption: 76,
+    trust: 36,
+    note: "One of the most-used digital platforms, with trust well below reach."
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    type: "Social",
+    consumption: 72,
+    trust: 50,
+    nudgeY: -14,
+    note: "High use and one of the more trusted social sources overall."
+  },
+  {
+    id: "x",
+    label: "X",
+    type: "Social",
+    consumption: 72,
+    trust: 50,
+    nudgeY: 14,
+    note: "High use and one of the more trusted social sources overall."
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    type: "Social",
+    consumption: 66,
+    trust: 35,
+    note: "Important for distribution and discussion, but trust is lower than usage."
+  },
+  {
+    id: "radio",
+    label: "Radio",
+    type: "Audio",
+    consumption: 52,
+    trust: 44,
+    note: "Over half listen for news, led by speech and public-service stations."
+  },
+  {
+    id: "podcasts",
+    label: "Podcasts",
+    type: "Audio",
+    consumption: 42,
+    trust: 39,
+    note: "Relevant but not yet central, with trust lower than most traditional media."
+  },
+  {
+    id: "newsletters",
+    label: "Newsletters",
+    type: "Email",
+    consumption: 80,
+    trust: 52,
+    note: "Very high subscription levels make newsletters a key decision-maker format."
+  },
+  {
+    id: "ai-tools",
+    label: "AI tools",
+    type: "AI",
+    consumption: 81,
+    trust: 30,
+    note: "Widely used to explore stories, but not usually the first trusted source."
+  },
+  {
+    id: "online-platforms",
+    label: "Online platforms",
+    type: "Digital",
+    consumption: 53,
+    trust: 53,
+    note: "Emerging platforms and blogs are used for political, economic, and technology analysis."
+  }
+];
+
+const TYPE_COLORS = {
+  Broadcast: "#42D9A2",
+  Video: "#E7D85F",
+  Newspapers: "#DFE8FD",
+  Magazines: "#BDECA8",
+  Social: "#7FA8F8",
+  Audio: "#C7A7F4",
+  Email: "#F2B6C6",
+  AI: "#8BB7FF",
+  Digital: "#62D6D0"
+};
+
+const matrixPlot = document.querySelector("#matrix-plot");
+const filtersEl = document.querySelector("#media-filters");
+const detailsEl = document.querySelector("#point-details");
+const visibleCountEl = document.querySelector("#visible-count");
+const resetFiltersBtn = document.querySelector("#reset-filters");
+const tooltipEl = document.querySelector("#matrix-tooltip");
+
+const activeTypes = new Set(MEDIA_POINTS.map((point) => point.type));
+const allTypes = Array.from(activeTypes).sort();
+let activePointId = "bbc";
+
+function toPercent(value) {
+  return Math.max(0, Math.min(100, value));
+}
+
+function renderFilters() {
+  filtersEl.querySelectorAll(".filter-toggle").forEach((toggle) => toggle.remove());
+
+  allTypes.forEach((type) => {
+    const label = document.createElement("label");
+    label.className = "filter-toggle";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = type;
+    checkbox.checked = activeTypes.has(type);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) activeTypes.add(type);
+      else activeTypes.delete(type);
+      updateMatrix();
+    });
+
+    const swatch = document.createElement("span");
+    swatch.className = "filter-swatch";
+    swatch.style.backgroundColor = TYPE_COLORS[type];
+
+    const text = document.createElement("span");
+    text.textContent = type;
+
+    label.append(checkbox, swatch, text);
+    filtersEl.appendChild(label);
+  });
+}
+
+function buildPoint(point) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "matrix-dot";
+  button.dataset.id = point.id;
+  button.dataset.type = point.type;
+  button.style.left = `${toPercent(point.consumption)}%`;
+  button.style.bottom = `${toPercent(point.trust)}%`;
+  button.style.setProperty("--dot-color", TYPE_COLORS[point.type]);
+  button.style.setProperty("--dot-nudge-x", `${point.nudgeX || 0}px`);
+  button.style.setProperty("--dot-nudge-y", `${point.nudgeY || 0}px`);
+  button.setAttribute(
+    "aria-label",
+    `${point.label}: ${point.consumption}% consumption, ${point.trust}% trust`
+  );
+
+  const marker = document.createElement("span");
+  marker.className = "dot-marker";
+  marker.setAttribute("aria-hidden", "true");
+
+  const label = document.createElement("span");
+  label.className = "dot-label";
+  label.textContent = point.label;
+
+  button.append(marker, label);
+  button.addEventListener("mouseenter", () => showTooltip(point, button));
+  button.addEventListener("mouseleave", hideTooltip);
+  button.addEventListener("focus", () => {
+    setActivePoint(point.id);
+    showTooltip(point, button);
+  });
+  button.addEventListener("blur", hideTooltip);
+  button.addEventListener("click", () => setActivePoint(point.id));
+
+  return button;
+}
+
+function renderMatrix() {
+  matrixPlot.querySelectorAll(".matrix-dot").forEach((dot) => dot.remove());
+  MEDIA_POINTS.forEach((point) => {
+    matrixPlot.appendChild(buildPoint(point));
+  });
+}
+
+function updateMatrix() {
+  let visibleCount = 0;
+
+  MEDIA_POINTS.forEach((point) => {
+    const dot = matrixPlot.querySelector(`[data-id="${point.id}"]`);
+    if (!dot) return;
+    const isVisible = activeTypes.has(point.type);
+    dot.hidden = !isVisible;
+    if (isVisible) visibleCount += 1;
+  });
+
+  const activePoint = MEDIA_POINTS.find((point) => point.id === activePointId);
+  if (!activePoint || !activeTypes.has(activePoint.type)) {
+    const firstVisible = MEDIA_POINTS.find((point) => activeTypes.has(point.type));
+    activePointId = firstVisible?.id || null;
+  }
+
+  visibleCountEl.textContent = `${visibleCount} of ${MEDIA_POINTS.length} sources shown`;
+  setActivePoint(activePointId);
+}
+
+function setActivePoint(pointId) {
+  activePointId = pointId;
+  matrixPlot.querySelectorAll(".matrix-dot").forEach((dot) => {
+    dot.classList.toggle("active", dot.dataset.id === pointId);
+  });
+
+  const point = MEDIA_POINTS.find((item) => item.id === pointId);
+  if (!point) {
+    detailsEl.innerHTML = "<p>Select at least one media type to see source details.</p>";
+    return;
+  }
+
+  detailsEl.innerHTML = `
+    <p class="detail-type">${point.type}</p>
+    <h2>${point.label}</h2>
+    <dl>
+      <div>
+        <dt>Consumption</dt>
+        <dd>${point.consumption}%</dd>
+      </div>
+      <div>
+        <dt>Trust</dt>
+        <dd>${point.trust}%</dd>
+      </div>
+    </dl>
+    <div class="metric-bars" aria-hidden="true">
+      <div class="metric-bar">
+        <span>Trust</span>
+        <div class="bar-track"><div class="bar-fill bar-fill-trust" style="width: ${point.trust}%"></div></div>
+      </div>
+      <div class="metric-bar">
+        <span>Consumption</span>
+        <div class="bar-track"><div class="bar-fill bar-fill-consumption" style="width: ${point.consumption}%"></div></div>
+      </div>
+    </div>
+    <p>${point.note}</p>
+  `;
+}
+
+function showTooltip(point, dot) {
+  const plotRect = matrixPlot.getBoundingClientRect();
+  const dotRect = dot.getBoundingClientRect();
+  const tooltipX = dotRect.left - plotRect.left + dotRect.width / 2;
+  const tooltipY = dotRect.top - plotRect.top;
+
+  tooltipEl.innerHTML = `
+    <strong>${point.label}</strong>
+    <span>${point.type}</span>
+    <span>${point.consumption}% consumption / ${point.trust}% trust</span>
+  `;
+  tooltipEl.style.left = `${tooltipX}px`;
+  tooltipEl.style.top = `${tooltipY}px`;
+  tooltipEl.hidden = false;
+}
+
+function hideTooltip() {
+  tooltipEl.hidden = true;
+}
+
+function resetFilters() {
+  activeTypes.clear();
+  allTypes.forEach((type) => activeTypes.add(type));
+  filtersEl.querySelectorAll("input").forEach((input) => {
+    input.checked = true;
+  });
+  updateMatrix();
+}
+
+function init() {
+  renderFilters();
+  renderMatrix();
+  updateMatrix();
+  resetFiltersBtn.addEventListener("click", resetFilters);
+}
+
+init();

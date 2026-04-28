@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portland Brand System Demo</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ird6yem.css" />
+    <link rel="stylesheet" href="../dist/tokens.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+      }
+      main {
+        max-width: var(--layout-max-width);
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+      .panel {
+        border: var(--border-default);
+        border-radius: var(--radius-card);
+        padding: 24px;
+        background: linear-gradient(120deg, var(--color-bg-alt), var(--color-bg));
+      }
+      .h1 {
+        margin: 0;
+        font-family: var(--title-font-family);
+        font-size: var(--font-size-h1);
+        line-height: var(--line-height-h1);
+        font-weight: var(--title-font-weight);
+        letter-spacing: var(--title-letter-spacing);
+      }
+      .body {
+        margin: 12px 0 0;
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+      }
+      .em {
+        font-family: var(--emphasis-font-family);
+        font-style: var(--emphasis-font-style);
+      }
+      .swatches {
+        margin-top: 24px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .swatch {
+        border-radius: var(--radius-card);
+        overflow: hidden;
+        border: var(--border-default);
+      }
+      .color {
+        height: 64px;
+      }
+      .name {
+        padding: 8px;
+        font-size: var(--font-size-micro);
+        line-height: var(--line-height-micro);
+      }
+      .buttons {
+        margin-top: 24px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        min-height: var(--button-min-height);
+        padding: 0 var(--button-padding-x);
+        border-radius: var(--button-radius-pill);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--button-gap);
+        font-family: var(--font-sans);
+        font-size: var(--button-font-size);
+        font-weight: var(--button-font-weight);
+        letter-spacing: var(--button-letter-spacing);
+        border: 1px solid var(--color-accent);
+        background: var(--color-accent);
+        color: var(--color-text);
+      }
+      .btn.secondary {
+        background: transparent;
+        border-color: var(--color-text);
+      }
+      @media (max-width: 900px) {
+        .h1 {
+          font-size: var(--font-size-h2);
+          line-height: var(--line-height-h2);
+        }
+        .swatches {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="panel">
+        <h1 class="h1">Portland Brand System</h1>
+        <p class="body">
+          A central source for reusable design tokens with
+          <span class="em">controlled emphasis</span> and consistent implementation.
+        </p>
+      </section>
+
+      <section class="swatches">
+        <div class="swatch"><div class="color" style="background:#00205B;"></div><div class="name">Portland Blue</div></div>
+        <div class="swatch"><div class="color" style="background:#0045C4;"></div><div class="name">Catalyst Blue</div></div>
+        <div class="swatch"><div class="color" style="background:#003493;"></div><div class="name">Clarity Blue</div></div>
+        <div class="swatch"><div class="color" style="background:#DEE9FE;"></div><div class="name" style="color:#00163f;">Balance Blue</div></div>
+      </section>
+
+      <section class="buttons">
+        <button class="btn" type="button"><span>Download report</span><span aria-hidden="true">›</span></button>
+        <button class="btn secondary" type="button"><span>Contact</span><span aria-hidden="true">›</span></button>
+      </section>
+    </main>
+  </body>
+</html>

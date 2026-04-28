@@ -1,0 +1,89 @@
+:root {
+  /* Font families */
+  --font-sans: "General Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --font-emphasis: "farnham-display", "Times New Roman", serif;
+
+  /* Font weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 600;
+
+  /* Type scale */
+  --font-size-h1: 64px;
+  --line-height-h1: 64px;
+  --font-size-h2: 48px;
+  --line-height-h2: 52px;
+  --font-size-h3: 36px;
+  --line-height-h3: 42px;
+  --font-size-h4: 28px;
+  --line-height-h4: 34px;
+  --font-size-h5: 22px;
+  --line-height-h5: 30px;
+  --font-size-body: 18px;
+  --line-height-body: 28px;
+  --font-size-ui: 14px;
+  --line-height-ui: 18px;
+  --font-size-micro: 12px;
+  --line-height-micro: 14px;
+
+  /* Font styles */
+  --title-font-family: var(--font-sans);
+  --title-font-weight: var(--font-weight-bold);
+  --title-letter-spacing: -0.01em;
+  --emphasis-font-family: var(--font-emphasis);
+  --emphasis-font-style: italic;
+
+  /* Brand colors */
+  --color-portland-blue: #00205b;
+  --color-catalyst-blue: #0045c4;
+  --color-clarity-blue: #003493;
+  --color-balance-blue: #dee9fe;
+  --color-cloud: #f0f0f0;
+  --color-mist: #d0d0e0;
+
+  /* Semantic colors */
+  --color-bg: #00205b;
+  --color-bg-alt: #003493;
+  --color-surface: #002a79;
+  --color-accent: #0045c4;
+  --color-accent-soft: #dee9fe;
+  --color-text: #f0f0f0;
+  --color-text-muted: #dee9fe;
+  --color-line: #2f57ae;
+  --color-success: #6fcf97;
+  --color-warning: #f2c94c;
+
+  /* Layout */
+  --layout-max-width: 1440px;
+  --grid-columns-desktop: 12;
+  --grid-columns-tablet: 8;
+  --grid-columns-mobile: 4;
+  --grid-gutter: 24px;
+  --section-space-desktop: 96px;
+  --section-space-tablet: 64px;
+  --section-space-mobile: 40px;
+
+  /* Shape */
+  --radius-card: 3px;
+  --radius-panel-cut: 3px;
+  --border-default: 1px solid #2F57AE;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro-min: 120ms;
+  --duration-micro-max: 180ms;
+  --duration-panel-min: 240ms;
+  --duration-panel-max: 320ms;
+  --duration-chapter-min: 400ms;
+  --duration-chapter-max: 600ms;
+
+  /* Components */
+  --button-font-size: 16px;
+  --button-font-weight: 500;
+  --button-letter-spacing: 0.01em;
+  --button-min-height: 48px;
+  --button-padding-x: 32px;
+  --button-gap: 12px;
+  --button-radius-pill: 3px;
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@portland/brand-system",
+  "version": "1.0.0",
+  "description": "Centralized Portland brand tokens and generated artifacts.",
+  "type": "module",
+  "private": true,
+  "files": [
+    "dist",
+    "src/brand-guidelines-pack.md",
+    "README.md"
+  ],
+  "exports": {
+    "./tokens.json": "./dist/brand-tokens.json",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.mjs": "./dist/tokens.mjs"
+  },
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "validate": "node ./scripts/validate.mjs",
+    "release:check": "npm run validate && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+
