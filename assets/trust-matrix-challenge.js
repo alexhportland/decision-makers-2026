@@ -169,9 +169,10 @@ function toPercent(value) {
 function renderFilters() {
   filtersEl.querySelectorAll(".filter-toggle").forEach((toggle) => toggle.remove());
 
-  allTypes.forEach((type) => {
+  allTypes.forEach((type, index) => {
     const label = document.createElement("label");
     label.className = "filter-toggle";
+    label.style.setProperty("--reveal-delay", `${index * 35}ms`);
 
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
@@ -206,6 +207,7 @@ function buildPoint(point) {
   button.style.setProperty("--dot-color", TYPE_COLORS[point.type]);
   button.style.setProperty("--dot-nudge-x", `${point.nudgeX || 0}px`);
   button.style.setProperty("--dot-nudge-y", `${point.nudgeY || 0}px`);
+  button.style.setProperty("--dot-delay", `${MEDIA_POINTS.findIndex((item) => item.id === point.id) * 35}ms`);
   button.setAttribute(
     "aria-label",
     `${point.label}: ${point.consumption}% consumption, ${point.trust}% trust`
@@ -297,6 +299,8 @@ function setActivePoint(pointId) {
     </div>
     <p>${point.note}</p>
   `;
+
+  restartDetailsAnimation();
 }
 
 function showTooltip(point, dot) {
@@ -328,9 +332,48 @@ function resetFilters() {
   updateMatrix();
 }
 
+function restartDetailsAnimation() {
+  detailsEl.classList.remove("details-enter");
+  void detailsEl.offsetWidth;
+  detailsEl.classList.add("details-enter");
+}
+
+function setupRevealAnimations() {
+  const revealEls = [
+    document.querySelector(".hero"),
+    document.querySelector(".controls-panel"),
+    document.querySelector(".matrix-card"),
+    document.querySelector(".details-panel")
+  ].filter(Boolean);
+
+  revealEls.forEach((element, index) => {
+    element.classList.add("reveal");
+    element.style.setProperty("--reveal-delay", `${index * 90}ms`);
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    revealEls.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.18 }
+  );
+
+  revealEls.forEach((element) => observer.observe(element));
+}
+
 function init() {
   renderFilters();
   renderMatrix();
+  setupRevealAnimations();
   updateMatrix();
   resetFiltersBtn.addEventListener("click", resetFilters);
 }
