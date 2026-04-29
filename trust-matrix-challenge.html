@@ -11,12 +11,17 @@
   <body>
     <main class="page">
       <header class="hero">
-        <p class="eyebrow">Decision Makers and the News</p>
-        <h1>Interactive Trust Matrix</h1>
-        <p class="intro">
-          Explore where media sources sit by consumption and trust. Filter the
-          view by media type, then hover, focus, or tap a dot for more context.
-        </p>
+        <div class="hero-copy">
+          <p class="eyebrow">Decision Makers and the News</p>
+          <h1>Interactive Trust Matrix</h1>
+          <p class="intro">
+            Explore where media sources sit by consumption and trust. Filter the
+            view by media type, then hover, focus, or tap a dot for more context.
+          </p>
+        </div>
+        <figure class="hero-art" aria-hidden="true">
+          <img src="./assets/generated/trust-matrix-hero-art.png" alt="" />
+        </figure>
       </header>
 
       <section class="tool-layout" aria-label="Interactive media trust matrix">
@@ -49,7 +54,31 @@
           </div>
         </section>
 
-        <aside id="point-details" class="details-panel" aria-live="polite"></aside>
+        <aside id="point-details" class="details-panel" aria-live="polite">
+          <p id="detail-type" class="detail-type"></p>
+          <h2 id="detail-title"></h2>
+          <dl>
+            <div>
+              <dt>Consumption</dt>
+              <dd id="detail-consumption"></dd>
+            </div>
+            <div>
+              <dt>Trust</dt>
+              <dd id="detail-trust"></dd>
+            </div>
+          </dl>
+          <div class="metric-bars" aria-hidden="true">
+            <div class="metric-bar">
+              <span>Trust</span>
+              <div class="bar-track"><div id="detail-trust-bar" class="bar-fill bar-fill-trust"></div></div>
+            </div>
+            <div class="metric-bar">
+              <span>Consumption</span>
+              <div class="bar-track"><div id="detail-consumption-bar" class="bar-fill bar-fill-consumption"></div></div>
+            </div>
+          </div>
+          <p id="detail-note"></p>
+        </aside>
       </section>
     </main>
 

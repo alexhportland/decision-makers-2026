@@ -154,6 +154,13 @@ const TYPE_COLORS = {
 const matrixPlot = document.querySelector("#matrix-plot");
 const filtersEl = document.querySelector("#media-filters");
 const detailsEl = document.querySelector("#point-details");
+const detailTypeEl = document.querySelector("#detail-type");
+const detailTitleEl = document.querySelector("#detail-title");
+const detailConsumptionEl = document.querySelector("#detail-consumption");
+const detailTrustEl = document.querySelector("#detail-trust");
+const detailTrustBarEl = document.querySelector("#detail-trust-bar");
+const detailConsumptionBarEl = document.querySelector("#detail-consumption-bar");
+const detailNoteEl = document.querySelector("#detail-note");
 const visibleCountEl = document.querySelector("#visible-count");
 const resetFiltersBtn = document.querySelector("#reset-filters");
 const tooltipEl = document.querySelector("#matrix-tooltip");
@@ -270,36 +277,23 @@ function setActivePoint(pointId) {
 
   const point = MEDIA_POINTS.find((item) => item.id === pointId);
   if (!point) {
-    detailsEl.innerHTML = "<p>Select at least one media type to see source details.</p>";
+    detailTypeEl.textContent = "";
+    detailTitleEl.textContent = "No source selected";
+    detailConsumptionEl.textContent = "";
+    detailTrustEl.textContent = "";
+    detailTrustBarEl.style.width = "0%";
+    detailConsumptionBarEl.style.width = "0%";
+    detailNoteEl.textContent = "Select at least one media type to see source details.";
     return;
   }
 
-  detailsEl.innerHTML = `
-    <p class="detail-type">${point.type}</p>
-    <h2>${point.label}</h2>
-    <dl>
-      <div>
-        <dt>Consumption</dt>
-        <dd>${point.consumption}%</dd>
-      </div>
-      <div>
-        <dt>Trust</dt>
-        <dd>${point.trust}%</dd>
-      </div>
-    </dl>
-    <div class="metric-bars" aria-hidden="true">
-      <div class="metric-bar">
-        <span>Trust</span>
-        <div class="bar-track"><div class="bar-fill bar-fill-trust" style="width: ${point.trust}%"></div></div>
-      </div>
-      <div class="metric-bar">
-        <span>Consumption</span>
-        <div class="bar-track"><div class="bar-fill bar-fill-consumption" style="width: ${point.consumption}%"></div></div>
-      </div>
-    </div>
-    <p>${point.note}</p>
-  `;
-
+  detailTypeEl.textContent = point.type;
+  detailTitleEl.textContent = point.label;
+  detailConsumptionEl.textContent = `${point.consumption}%`;
+  detailTrustEl.textContent = `${point.trust}%`;
+  detailTrustBarEl.style.width = `${point.trust}%`;
+  detailConsumptionBarEl.style.width = `${point.consumption}%`;
+  detailNoteEl.textContent = point.note;
   restartDetailsAnimation();
 }
 
@@ -334,8 +328,10 @@ function resetFilters() {
 
 function restartDetailsAnimation() {
   detailsEl.classList.remove("details-enter");
-  void detailsEl.offsetWidth;
-  detailsEl.classList.add("details-enter");
+  window.requestAnimationFrame(() => {
+    detailsEl.classList.add("details-enter");
+    window.setTimeout(() => detailsEl.classList.remove("details-enter"), 260);
+  });
 }
 
 function setupRevealAnimations() {

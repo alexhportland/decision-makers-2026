@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "preview": "python3 -m http.server 4173"
+    "dev": "node scripts/serve.mjs",
+    "start": "npm run dev",
+    "preview": "npm run dev"
   }
 }
