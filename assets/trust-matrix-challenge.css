@@ -534,6 +534,40 @@ h2 {
   min-height: 280px;
 }
 
+.detail-logo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 46px;
+  margin: 0 0 16px;
+}
+
+.detail-logo-wrap[hidden] {
+  display: none;
+}
+
+.detail-logo {
+  display: block;
+  width: auto;
+  max-width: 118px;
+  height: 34px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.detail-logo-filter-white {
+  filter: brightness(0) invert(1);
+}
+
+.detail-logo-status {
+  max-width: 240px;
+  margin-top: 8px;
+  color: var(--ui-text-muted);
+  font-size: 11px;
+  line-height: 14px;
+}
+
 .details-panel.details-enter > * {
   animation: detailIn 220ms var(--ease-standard) both;
 }

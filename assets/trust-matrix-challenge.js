@@ -5,6 +5,12 @@ const MEDIA_POINTS = [
     type: "Broadcast",
     consumption: 79,
     trust: 56,
+    logo: {
+      src: "./assets/logos/bbc-white.svg",
+      alt: "BBC",
+      status: "sourced",
+      source: "Wikimedia Commons: BBC Logo 2021.svg"
+    },
     note: "The highest reach broadcast source and the most trusted overall news brand in the report."
   },
   {
@@ -13,6 +19,12 @@ const MEDIA_POINTS = [
     type: "Broadcast",
     consumption: 65,
     trust: 48,
+    logo: {
+      src: "./assets/logos/sky-news-brand.svg",
+      alt: "Sky News",
+      status: "sourced",
+      source: "Wikimedia Commons: Sky News logo 2020.svg"
+    },
     note: "A high-reach broadcast source with strong day-to-day visibility among decision makers."
   },
   {
@@ -21,6 +33,12 @@ const MEDIA_POINTS = [
     type: "Video",
     consumption: 59,
     trust: 34,
+    logo: {
+      src: "./assets/logos/youtube-brand.svg",
+      alt: "YouTube",
+      status: "sourced",
+      source: "Wikimedia Commons: YouTube Logo 2017.svg"
+    },
     note: "A major news platform alongside broadcasters, but trust trails its level of use."
   },
   {
@@ -29,6 +47,12 @@ const MEDIA_POINTS = [
     type: "Newspapers",
     consumption: 50,
     trust: 69,
+    logo: {
+      src: "./assets/logos/guardian-brand.svg",
+      alt: "The Guardian",
+      status: "sourced-brand",
+      source: "Wikimedia Commons: The Guardian 2018.svg"
+    },
     note: "Combines the highest newspaper reach with the highest trust among its readers."
   },
   {
@@ -37,6 +61,12 @@ const MEDIA_POINTS = [
     type: "Newspapers",
     consumption: 46,
     trust: 55,
+    logo: {
+      src: "./assets/logos/times-brand.svg",
+      alt: "The Times",
+      status: "sourced-brand",
+      source: "Wikimedia Commons: The Times masthead.svg"
+    },
     note: "A leading print-rooted title in a category that remains influential."
   },
   {
@@ -45,6 +75,12 @@ const MEDIA_POINTS = [
     type: "Newspapers",
     consumption: 45,
     trust: 32,
+    logo: {
+      src: "./assets/logos/sun-brand.svg",
+      alt: "The Sun",
+      status: "sourced",
+      source: "Wikimedia Commons: The Sun logo.svg"
+    },
     note: "High readership, but comparatively lower trust in this decision-maker context."
   },
   {
@@ -53,6 +89,12 @@ const MEDIA_POINTS = [
     type: "Newspapers",
     consumption: 40,
     trust: 57,
+    logo: {
+      src: "./assets/logos/ft-brand.svg",
+      alt: "Financial Times",
+      status: "sourced",
+      source: "Wikimedia Commons: Financial Times masthead.svg"
+    },
     note: "Specialist business relevance keeps trust ahead of its broader reach."
   },
   {
@@ -61,6 +103,12 @@ const MEDIA_POINTS = [
     type: "Magazines",
     consumption: 58,
     trust: 43,
+    logo: {
+      src: "./assets/logos/economist-brand.svg",
+      alt: "The Economist",
+      status: "sourced",
+      source: "Wikimedia Commons: The Economist Logo.svg"
+    },
     note: "Dominates magazine readership and trust within the magazine category."
   },
   {
@@ -69,6 +117,12 @@ const MEDIA_POINTS = [
     type: "Social",
     consumption: 76,
     trust: 36,
+    logo: {
+      src: "./assets/logos/facebook-brand.svg",
+      alt: "Facebook",
+      status: "sourced",
+      source: "Wikimedia Commons: Facebook.svg"
+    },
     note: "One of the most-used digital platforms, with trust well below reach."
   },
   {
@@ -78,6 +132,12 @@ const MEDIA_POINTS = [
     consumption: 72,
     trust: 50,
     nudgeY: -14,
+    logo: {
+      src: "./assets/logos/instagram-brand.svg",
+      alt: "Instagram",
+      status: "sourced-brand",
+      source: "Wikimedia Commons: Instagram logo.svg"
+    },
     note: "High use and one of the more trusted social sources overall."
   },
   {
@@ -87,6 +147,12 @@ const MEDIA_POINTS = [
     consumption: 72,
     trust: 50,
     nudgeY: 14,
+    logo: {
+      src: "./assets/logos/x-white.svg",
+      alt: "X",
+      status: "sourced",
+      source: "Wikimedia Commons: X logo 2023 (white).svg"
+    },
     note: "High use and one of the more trusted social sources overall."
   },
   {
@@ -95,6 +161,12 @@ const MEDIA_POINTS = [
     type: "Social",
     consumption: 66,
     trust: 35,
+    logo: {
+      src: "./assets/logos/whatsapp-brand.svg",
+      alt: "WhatsApp",
+      status: "sourced",
+      source: "Wikimedia Commons: WhatsApp logo.svg"
+    },
     note: "Important for distribution and discussion, but trust is lower than usage."
   },
   {
@@ -154,6 +226,9 @@ const TYPE_COLORS = {
 const matrixPlot = document.querySelector("#matrix-plot");
 const filtersEl = document.querySelector("#media-filters");
 const detailsEl = document.querySelector("#point-details");
+const detailLogoWrapEl = document.querySelector("#detail-logo-wrap");
+const detailLogoEl = document.querySelector("#detail-logo");
+const detailLogoStatusEl = document.querySelector("#detail-logo-status");
 const detailTypeEl = document.querySelector("#detail-type");
 const detailTitleEl = document.querySelector("#detail-title");
 const detailConsumptionEl = document.querySelector("#detail-consumption");
@@ -277,6 +352,10 @@ function setActivePoint(pointId) {
 
   const point = MEDIA_POINTS.find((item) => item.id === pointId);
   if (!point) {
+    detailLogoWrapEl.hidden = true;
+    detailLogoEl.removeAttribute("src");
+    detailLogoEl.alt = "";
+    detailLogoStatusEl.textContent = "";
     detailTypeEl.textContent = "";
     detailTitleEl.textContent = "No source selected";
     detailConsumptionEl.textContent = "";
@@ -285,6 +364,20 @@ function setActivePoint(pointId) {
     detailConsumptionBarEl.style.width = "0%";
     detailNoteEl.textContent = "Select at least one media type to see source details.";
     return;
+  }
+
+  if (point.logo) {
+    detailLogoWrapEl.hidden = false;
+    detailLogoEl.src = point.logo.src;
+    detailLogoEl.alt = point.logo.alt;
+    detailLogoEl.classList.toggle("detail-logo-filter-white", point.logo.status === "sourced-brand");
+    detailLogoStatusEl.textContent = "";
+  } else {
+    detailLogoWrapEl.hidden = true;
+    detailLogoEl.removeAttribute("src");
+    detailLogoEl.alt = "";
+    detailLogoEl.classList.remove("detail-logo-filter-white");
+    detailLogoStatusEl.textContent = "";
   }
 
   detailTypeEl.textContent = point.type;
