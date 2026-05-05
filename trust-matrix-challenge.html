@@ -4,6 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Decision Makers Trust Matrix</title>
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("trustMatrixTheme");
+          if (savedTheme === "light") document.documentElement.dataset.theme = "light";
+        } catch (error) {
+          document.documentElement.removeAttribute("data-theme");
+        }
+      })();
+    </script>
     <link rel="stylesheet" href="https://use.typekit.net/ird6yem.css" />
     <link rel="stylesheet" href="./assets/tokens.css" />
     <link rel="stylesheet" href="./assets/trust-matrix-challenge.css" />
@@ -11,6 +21,10 @@
   <body>
     <main class="page">
       <header class="hero">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle-track" aria-hidden="true"><span></span></span>
+          <span id="theme-toggle-label">Light mode</span>
+        </button>
         <div class="hero-copy">
           <p class="eyebrow">Decision Makers and the News</p>
           <h1>Interactive Trust Matrix</h1>
@@ -19,9 +33,6 @@
             view by media type, then hover, focus, or tap a dot for more context.
           </p>
         </div>
-        <figure class="hero-art" aria-hidden="true">
-          <img src="./assets/generated/trust-matrix-hero-art.png" alt="" />
-        </figure>
       </header>
 
       <section class="tool-layout" aria-label="Interactive media trust matrix">

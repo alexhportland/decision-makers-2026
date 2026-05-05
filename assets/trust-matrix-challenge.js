@@ -238,6 +238,8 @@ const detailConsumptionBarEl = document.querySelector("#detail-consumption-bar")
 const detailNoteEl = document.querySelector("#detail-note");
 const visibleCountEl = document.querySelector("#visible-count");
 const resetFiltersBtn = document.querySelector("#reset-filters");
+const themeToggleBtn = document.querySelector("#theme-toggle");
+const themeToggleLabelEl = document.querySelector("#theme-toggle-label");
 const tooltipEl = document.querySelector("#matrix-tooltip");
 
 const activeTypes = new Set(MEDIA_POINTS.map((point) => point.type));
@@ -459,7 +461,35 @@ function setupRevealAnimations() {
   revealEls.forEach((element) => observer.observe(element));
 }
 
+function getCurrentTheme() {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  if (isLight) document.documentElement.dataset.theme = "light";
+  else document.documentElement.removeAttribute("data-theme");
+  themeToggleBtn.setAttribute("aria-pressed", String(isLight));
+  themeToggleLabelEl.textContent = isLight ? "Dark mode" : "Light mode";
+
+  try {
+    localStorage.setItem("trustMatrixTheme", isLight ? "light" : "dark");
+  } catch (error) {
+    if (isLight) document.documentElement.dataset.theme = "light";
+    else document.documentElement.removeAttribute("data-theme");
+  }
+}
+
+function setupThemeToggle() {
+  if (!themeToggleBtn) return;
+  applyTheme(getCurrentTheme());
+  themeToggleBtn.addEventListener("click", () => {
+    applyTheme(getCurrentTheme() === "light" ? "dark" : "light");
+  });
+}
+
 function init() {
+  setupThemeToggle();
   renderFilters();
   renderMatrix();
   setupRevealAnimations();
